@@ -36,33 +36,101 @@
 }
 
 .home-section-heading {
-    max-width: 790px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    max-width: 900px;
     margin: 0 auto 42px;
+
     text-align: center;
 }
 
 .home-section-heading .home-eyebrow {
+    display: inline-flex;
+    align-items: center;
     justify-content: center;
+
+    width: fit-content;
+    margin-bottom: 12px;
+
+    text-align: center;
 }
 
 .home-section-heading h2 {
-    max-width: 760px;
-    margin: 16px auto;
+    display: block;
+
+    width: 100%;
+    max-width: 850px;
+    margin: 0 auto 16px;
+
     color: var(--text-color, #242719);
     font-size: clamp(2rem, 4vw, 3rem);
     font-weight: 850;
     line-height: 1.15;
     letter-spacing: -1px;
+
+    text-align: center;
 }
 
 .home-section-heading p {
+    display: block;
+
+    width: 100%;
     max-width: 680px;
     margin: 0 auto;
+
     color: var(--text-secondary, #77796D);
     font-size: 1rem;
     line-height: 1.8;
+
+    text-align: center;
+}
+/* =========================================
+   CORREÇÃO DE ALINHAMENTO DOS CABEÇALHOS
+========================================= */
+
+.home-section-heading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
 }
 
+.home-section-heading > .home-eyebrow,
+.home-section-heading > h2,
+.home-section-heading > p {
+    position: static;
+    float: none;
+    align-self: center;
+
+    margin-left: auto !important;
+    margin-right: auto !important;
+
+    transform: none;
+}
+
+.home-section-heading > .home-eyebrow {
+    width: fit-content;
+    max-width: 100%;
+    text-align: center;
+}
+
+.home-section-heading > h2 {
+    width: 100%;
+    text-align: center;
+}
+
+.home-section-heading > p {
+    width: 100%;
+    text-align: center;
+}
 
 /* =========================================
    HERO

@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import Carousel from 'react-bootstrap/Carousel';
 
-import SalaoImage from '../../assets/images/salao.jpeg';
+import SalaoImage from '../../assets/images/salao.jpg';
 import SalaArtesImage from '../../assets/images/SalaArtes.jpeg';
 import RecepcaoImage from '../../assets/images/recepcao.jpeg';
 

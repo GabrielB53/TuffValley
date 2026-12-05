@@ -52,7 +52,8 @@
 
     background: var(--carousel-bg-secondary);
 
-    transition: opacity 0.7s ease-in-out;
+    /* Transição horizontal contínua entre os slides. */
+    transition: transform 900ms cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
 /* =========================================
@@ -77,18 +78,29 @@
     object-fit: cover;
     object-position: center;
 
-    transform: scale(1.001);
-
-    transition:
-        transform 1.2s ease,
-        filter 0.5s ease;
+    transform: scale(1.035);
+    transform-origin: center;
+    backface-visibility: hidden;
 }
 
-/* Movimento sutil ao passar o mouse */
+/* O zoom começa novamente quando cada slide entra em cena. */
+.tuff-carousel .carousel-item.active .tuff-carousel-image {
+    animation: tuff-carousel-image-drift 6.5s cubic-bezier(0.2, 0.65, 0.3, 1) both;
+}
 
+@keyframes tuff-carousel-image-drift {
+    from {
+        transform: scale(1.035) translate3d(0, 0, 0);
+    }
+    to {
+        transform: scale(1.095) translate3d(-0.35%, 0, 0);
+    }
+}
+
+/* Interação discreta, sem competir com o movimento do slide. */
 @media (hover: hover) and (pointer: fine) {
-    .tuff-carousel .carousel-item:hover .tuff-carousel-image {
-        transform: scale(1.035);
+    .tuff-carousel .carousel-item.active:hover .tuff-carousel-image {
+        filter: brightness(1.035);
     }
 }
 
@@ -189,6 +201,38 @@
     line-height: 1.75;
 
     text-shadow: 0 1px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* =========================================
+   ENTRADA SUAVE DO CONTEÚDO
+========================================= */
+
+.tuff-carousel .carousel-item .tuff-carousel-caption > * {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+}
+
+.tuff-carousel .carousel-item.active .tuff-carousel-category {
+    animation: tuff-carousel-caption-in 650ms 180ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+.tuff-carousel .carousel-item.active .tuff-carousel-caption h3 {
+    animation: tuff-carousel-caption-in 750ms 280ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+.tuff-carousel .carousel-item.active .tuff-carousel-caption p {
+    animation: tuff-carousel-caption-in 750ms 390ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+@keyframes tuff-carousel-caption-in {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 16px, 0);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
 }
 
 /* =========================================
@@ -553,5 +597,41 @@
         transition-duration: 0.01ms !important;
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
+    }
+}
+
+
+/* =========================================
+   TRANSIÇÃO HORIZONTAL SUAVE
+========================================= */
+
+/*
+   O Bootstrap controla a posição de entrada e saída dos slides
+   com translateX. Aqui ajustamos apenas a duração e a curva,
+   preservando os transforms usados pelo próprio componente.
+*/
+.tuff-carousel .carousel-item {
+    transition-property: transform;
+    transition-duration: 900ms;
+    transition-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+}
+
+.tuff-carousel .carousel-item .tuff-carousel-image {
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tuff-carousel .carousel-item.active .tuff-carousel-image,
+    .tuff-carousel .carousel-item.active .tuff-carousel-caption > *,
+    .tuff-carousel .carousel-item.active .tuff-carousel-category,
+    .tuff-carousel .carousel-item.active .tuff-carousel-caption h3,
+    .tuff-carousel .carousel-item.active .tuff-carousel-caption p {
+        animation: none !important;
+        opacity: 1;
+        transform: none;
     }
 }
