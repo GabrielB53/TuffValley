@@ -33,20 +33,20 @@ const planos = [
     {
         nome: 'Broto',
         descricao: 'O primeiro passo para descobrir novas experiências.',
-        preco: 'R$ 89,90',
+        preco: 'R$ 280,00',
         icon: <SpaRoundedIcon />
     },
     {
         nome: 'Cultivo',
         descricao: 'Mais possibilidades para sua jornada florescer.',
-        preco: 'R$ 179,90',
+        preco: 'R$ 350,00',
         icon: <YardRoundedIcon />,
         destaque: true
     },
     {
         nome: 'Colheita',
         descricao: 'Uma experiência completa de possibilidades.',
-        preco: 'R$ 329,90',
+        preco: 'R$ 420,00',
         icon: <ForestRoundedIcon />
     }
 ];
