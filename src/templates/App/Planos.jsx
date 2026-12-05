@@ -21,7 +21,7 @@ const planos = [
         nome: "Broto",
         subtitulo: "O primeiro passo para descobrir novas experiências.",
         area: "Acesso essencial",
-        preco: 89.90,
+        preco: 280.00,
         descricao:
             "Ideal para quem deseja começar a explorar os estabelecimentos parceiros e aproveitar novas experiências.",
         icon: <SpaRoundedIcon />,
@@ -39,7 +39,7 @@ const planos = [
         nome: "Cultivo",
         subtitulo: "Mais possibilidades para sua rotina florescer.",
         area: "Acesso ampliado",
-        preco: 179.90,
+        preco: 350.00,
         descricao:
             "Uma opção equilibrada para quem deseja aproveitar uma variedade maior de estabelecimentos e experiências.",
         icon: <YardRoundedIcon />,
@@ -58,7 +58,7 @@ const planos = [
         nome: "Colheita",
         subtitulo: "Uma experiência completa de possibilidades.",
         area: "Acesso completo",
-        preco: 329.90,
+        preco: 420.00,
         descricao:
             "Para quem deseja explorar diferentes categorias e aproveitar uma experiência mais abrangente na TuffValley.",
         icon: <ForestRoundedIcon />,
